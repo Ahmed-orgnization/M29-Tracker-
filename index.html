@@ -40,9 +40,95 @@ table{border-collapse:collapse;width:100%;min-width:930px}th,td{padding:11px 10p
 .admin-only{display:none}.is-admin .admin-only{display:revert}.is-admin .viewer-only{display:none}
 .status{color:#c7d2e5;font-size:12px}.banner{background:#fff4d6;border:1px solid #f1d58a;color:#6a4b00;padding:10px 14px;border-radius:10px;margin:12px 0}
 .authfield{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}.authfield label{font-size:12px;color:var(--muted)}
+/* Shared visual polish from Lot 38: independent theme toggle and readable mobile cards. */
+.theme-toggle{white-space:nowrap}
+html[data-theme="light"]{color-scheme:light}
+html[data-theme="dark"]{color-scheme:dark;--bg:#101722;--card:#192331;--ink:#e7edf5;--muted:#a4b0c0;--line:#334155;--blue:#8db4ff;--green:#55cf91;--red:#ff7b86;--amber:#f2bd68;--chart-track:#2b3a4d}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] header{background:#0f1a2e}
+html[data-theme="dark"] .card,html[data-theme="dark"] .tablewrap,html[data-theme="dark"] .modal{background:var(--card);color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] input,html[data-theme="dark"] select{background:#111b28;color:var(--ink);border-color:#435269}
+html[data-theme="dark"] select option{background:#192331;color:var(--ink)}
+html[data-theme="dark"] button.secondary,html[data-theme="dark"] .filebtn.secondary{background:#26374f;color:#dbe8ff}
+html[data-theme="dark"] button.ghost{background:#202d3d;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] th{background:#202d3d;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] td{border-color:var(--line)}
+html[data-theme="dark"] .pill.yes{background:#173b2c;color:#81e0ae}
+html[data-theme="dark"] .pill.no{background:#48292e;color:#ff9aa2}
+html[data-theme="dark"] .pill.unknown{background:#293646;color:#b8c3d2}
+html[data-theme="dark"] .bar{background:#293646}
+html[data-theme="dark"] .time-items{border-color:#40536c}
+html[data-theme="dark"] .time-items:before{background:#8db4ff;border-color:var(--card);box-shadow:0 0 0 1px #40536c}
+html[data-theme="dark"] .time-row.active .time-items:before{background:#55cf91}
+html[data-theme="dark"] .time-kpms span{background:#263446;color:#d5e1f3}
+html[data-theme="dark"] .time-select:hover,html[data-theme="dark"] .legend button:hover{background:#263446}
+html[data-theme="dark"] .time-select[aria-pressed="true"],html[data-theme="dark"] .legend button.on{background:#263b57;color:#c3d8ff}
+html[data-theme="dark"] .legend button,html[data-theme="dark"] .legend div{color:var(--ink)}
+html[data-theme="dark"] .banner{background:#453a20;border-color:#665321;color:#ffe096}
+html[data-theme="dark"] .donut svg circle[stroke="#eef2f8"]{stroke:#2b3a4d!important}
+html[data-theme="dark"] .donut svg circle[stroke="#e3e8f0"]{stroke:#2b3a4d!important}
+.donut .ctr{fill:var(--ink)}.donut .cap{fill:var(--muted)}
+@media(max-width:1000px){
+ .wrap{padding:14px 12px 28px}
+ header{align-items:flex-start;padding:14px;gap:10px}
+ header h1{font-size:18px}
+ header .actions{gap:6px}
+ .theme-toggle{min-height:38px;padding:7px 10px;font-size:12px}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+ .kpis>.card:first-child{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;padding:12px 14px}
+ .kpis>.card:first-child .kpi-value{margin:0;font-size:24px}
+ .kpis>.card:first-child .hint{display:none}
+ .kpis>.card:not(:first-child){padding:11px;min-width:0}
+ .teamname{font-size:12px;line-height:1.3;min-height:31px;color:var(--ink)}
+ .teamcount{font-size:20px;margin:3px 0 7px}
+ .teammeta{font-size:10px;gap:4px}
+ .toprow{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .tlcard{grid-column:1/-1}
+ .tlcard .timeline{max-height:190px}
+ .tlcard .time-row{grid-template-columns:82px 1fr;gap:7px}
+ .dcard{padding:10px;min-width:0}
+ .dcard h2{font-size:13px}
+ .donut{gap:4px}
+ .donut svg{width:92px;height:92px}
+ .legend{font-size:10px}
+ .filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0 16px}
+ .filters input:first-child{grid-column:1/-1;min-height:58px;padding:13px 15px;font-size:16px;border-radius:12px}
+ .filters input:first-child:focus{outline:2px solid var(--blue);outline-offset:1px}
+ .tablewrap{overflow:visible;border:0;background:transparent}
+ table,tbody{display:block;width:100%;min-width:0}
+ thead{display:none}
+ tbody{display:grid;gap:11px}
+ tbody>tr:not(.emptyrow){display:grid;grid-template-columns:repeat(12,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #17203318}
+ tbody td{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:9px 10px;border:0;white-space:normal;overflow-wrap:anywhere;font-size:13px;line-height:1.3}
+ tbody td::before{content:attr(data-label);display:block;margin-bottom:4px;color:var(--muted);font-size:10px;font-weight:700;line-height:1.2;text-transform:uppercase;letter-spacing:.025em}
+ tbody td:nth-child(3){grid-row:1;grid-column:1/9;padding:11px 12px;font-size:17px;font-weight:700}
+ tbody td:nth-child(1){grid-row:1;grid-column:9/11;background:#f8faff;border-bottom:1px solid var(--line);align-items:center;font-size:12px;font-weight:700}
+ tbody td:nth-child(2){grid-row:1;grid-column:11/13;background:#f8faff;border-bottom:1px solid var(--line);align-items:center;font-weight:700}
+ tbody td:nth-child(4){grid-row:2;grid-column:1/13;margin:8px 10px 3px;padding:9px 10px;background:#f4f7fc;border:1px solid var(--line);border-radius:10px}
+ tbody td:nth-child(5){grid-row:3;grid-column:1/4}
+ tbody td:nth-child(6){grid-row:3;grid-column:4/7}
+ tbody td:nth-child(7){grid-row:3;grid-column:7/10}
+ tbody td:nth-child(8){grid-row:3;grid-column:10/13}
+ tbody td:nth-child(5),tbody td:nth-child(6),tbody td:nth-child(7),tbody td:nth-child(8){align-items:center;text-align:center;border-top:1px solid var(--line);padding:10px 4px}
+ tbody td:nth-child(5)::before,tbody td:nth-child(6)::before,tbody td:nth-child(7)::before,tbody td:nth-child(8)::before{min-height:27px;text-transform:none;font-size:10px;font-weight:750;color:var(--ink)}
+ tbody td:nth-child(5) .pill,tbody td:nth-child(6) .pill,tbody td:nth-child(7) .pill,tbody td:nth-child(8) .pill{min-width:32px;min-height:28px}
+ tbody td:nth-child(9){grid-row:4;grid-column:1/6;border-top:1px solid var(--line)}
+ tbody td:nth-child(10){grid-row:4;grid-column:6/13;border-top:1px solid var(--line);white-space:normal}
+ tbody td:nth-child(11){grid-row:5;grid-column:1/13;border-top:1px solid var(--line)}
+ .is-admin tbody .rowactions{display:flex!important;flex-direction:row;justify-content:flex-end;gap:6px;padding:7px 10px}
+ .is-admin tbody .rowactions button{min-height:34px;padding:6px 10px;font-size:11px}
+ tbody>tr.emptyrow{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px}
+ tbody>tr.emptyrow td{display:block;text-align:center;padding:18px}
+ tbody>tr.emptyrow td::before{display:none}
+ html[data-theme="dark"] tbody td:nth-child(1),html[data-theme="dark"] tbody td:nth-child(2){background:#202d3d}
+ html[data-theme="dark"] tbody td:nth-child(4){background:#111b28}
+ .formgrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:380px){.wrap{padding-left:9px;padding-right:9px}.kpis{gap:7px}.teamname{font-size:11px}.teammeta{font-size:9px}.toprow{gap:7px}.dcard{padding:8px}.donut svg{width:80px;height:80px}tbody td{padding:8px 7px}.filters{gap:7px}}
 </style></head><body>
 <header><div><h1>M29 Management System</h1><small>Pending M29 · <span id="role">Viewer (read-only)</span></small><div class="status" id="status">Loading…</div></div>
 <div class="actions">
+<button class="secondary theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">☾ Dark mode</button>
 <button class="secondary viewer-only" id="loginBtn">Admin login</button>
 <label class="filebtn secondary admin-only" for="excelFile">Import Excel</label><input id="excelFile" type="file" accept=".xlsx,.xls,.xlsb,.csv" hidden>
 <button class="secondary admin-only" id="exportBtn">Export Excel</button><button class="admin-only" id="addBtn">+ Add M29</button>
@@ -89,9 +175,15 @@ const sb=(configured&&window.supabase)?supabase.createClient(CFG.SUPABASE_URL,CF
 const T='m29_records';
 const teams=[['batching','Batching Team Status'],['construction','Construction Team Status'],['accounting','Accounting Team Status'],['security','Security Team Status']];
 const fields=[['sr','SR','number'],['lot','LOT','text'],['kpm','KPM No.','text'],['submission','Submission Date','date'],['batching','Batching Team Status','number'],['construction','Construction Team Status','number'],['accounting','Accounting Team Status','number'],['security','Security Team Status','number'],['responsible','Responsible of T2','text'],['note','Note','text']];
-let records=[],isAdmin=false,selectedDate='',editingId=null;
+let allRecords=[],records=[],isAdmin=false,selectedDate='',editingId=null;
 const $=id=>document.getElementById(id);
+const themeBtn=$('themeToggle');
+function applyTheme(theme){const dark=theme==='dark';document.documentElement.dataset.theme=dark?'dark':'light';themeBtn.textContent=dark?'☀ Light mode':'☾ Dark mode';themeBtn.setAttribute('aria-pressed',String(dark));themeBtn.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');try{localStorage.setItem('m29-theme',dark?'dark':'light')}catch{}}
+let savedTheme='light';try{savedTheme=localStorage.getItem('m29-theme')||'light'}catch{}applyTheme(savedTheme);
+themeBtn.addEventListener('click',()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark'));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SIGNED=/\bsigned\b/i;
+const isIgnored=r=>SIGNED.test(String(r.responsible||''))||['batching','construction','accounting','security'].every(k=>r[k]===null||r[k]===undefined||r[k]==='');
 const reached=v=>v!==null&&v!==''&&Number(v)>0;
 const dateLabel=s=>{if(!s)return '—';let d=new Date(s+'T00:00:00');return isNaN(d)?s:d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'})};
 const fail=(e,ctx)=>alert((ctx?ctx+': ':'')+(e&&e.message?e.message:e));
@@ -101,7 +193,7 @@ async function load(){
   if(!sb){$('status').textContent='Not connected';return}
   const {data,error}=await sb.from(T).select('*').order('sr',{ascending:true});
   if(error){$('status').textContent='Load error: '+error.message;return}
-  records=data||[];
+  allRecords=data||[];records=allRecords.filter(r=>!isIgnored(r));
   const last=records.map(r=>r.updated_at).filter(Boolean).sort().pop();
   $('status').textContent=last?('Last data update: '+new Date(last).toLocaleString('en-GB')):'No data yet';
   render();
@@ -118,7 +210,7 @@ function render(){
   $('banner').innerHTML=configured?'':'<div class="banner">The app is not connected yet. Edit SUPABASE_URL and SUPABASE_ANON_KEY at the top of the script (see README).</div>';
   const data=filtered();
   $('kpis').innerHTML=`<div class="card"><div class="kpi-label">Total M29</div><div class="kpi-value">${records.length}</div><div class="hint" style="margin-top:4px">Records in register</div></div>`+teams.map(([k,n])=>{const yes=records.filter(r=>reached(r[k])).length,pct=records.length?Math.round(yes/records.length*100):0;return `<div class="card"><div class="teamname">${esc(n.replace(' Team Status',' Team'))}</div><div class="teamcount">${yes} <span class="hint" style="font-size:12px;font-weight:500">/ ${records.length}</span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="teammeta"><span>${records.length-yes} not reached</span><b>${pct}%</b></div></div>`}).join('');
-  $('tbody').innerHTML=data.map(r=>`<tr><td>${esc(r.sr)}</td><td>${esc(r.lot)}</td><td><b>${esc(r.kpm)}</b></td><td>${dateLabel(r.submission)}</td>${teams.map(([k])=>`<td>${pill(r[k])}</td>`).join('')}<td>${esc(r.responsible)}</td><td>${esc(r.note)}</td><td class="rowactions admin-only"><button class="secondary" data-edit="${r.id}">Edit</button> <button class="ghost" data-del="${r.id}">Delete</button></td></tr>`).join('')||'<tr><td colspan="11">No matching records</td></tr>';
+  $('tbody').innerHTML=data.map(r=>`<tr><td data-label="SR">${esc(r.sr)}</td><td data-label="LOT">${esc(r.lot)||'—'}</td><td data-label="KPM No."><b>${esc(r.kpm)}</b></td><td data-label="Submission Date">${dateLabel(r.submission)}</td>${teams.map(([k,n])=>`<td data-label="${esc(n.replace(' Team Status',' Team'))}">${pill(r[k])}</td>`).join('')}<td data-label="Responsible of T2">${esc(r.responsible)||'—'}</td><td data-label="Note">${esc(r.note)||'—'}</td><td class="rowactions admin-only" data-label="Actions"><button class="secondary" data-edit="${r.id}">Edit</button> <button class="ghost" data-del="${r.id}">Delete</button></td></tr>`).join('')||'<tr class="emptyrow"><td colspan="11">No matching records</td></tr>';
   $('count').textContent=`Showing ${data.length} of ${records.length} records`+(selectedDate?` · Date: ${dateLabel(selectedDate)}`:'');
   const dates=[...new Set(records.map(r=>r.submission).filter(Boolean))].sort();
   $('timeline').innerHTML=dates.map(d=>{const dr=records.filter(r=>r.submission===d);return `<div class="time-row ${selectedDate===d?'active':''}"><div class="time-date"><button class="time-select" type="button" data-date="${esc(d)}" aria-pressed="${selectedDate===d}">${dateLabel(d)}</button></div><div class="time-items"><div class="time-count">${dr.length} M29</div><div class="time-kpms">${dr.map(r=>`<span>${esc(r.kpm)}</span>`).join('')}</div></div></div>`}).join('')||'<span class="hint">No submission dates</span>';
@@ -195,19 +287,21 @@ $('excelFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;
   let row,imported=[];
   for(row of arr.slice(hi+1)){
    const kpm=row[idx('KPM No.')];if(kpm==null||String(kpm).trim()==='')continue;
-   const note=String(row[idx('Note')]||'').trim();if(note.toLowerCase()==='signed')continue;
+   const note=String(row[idx('Note')]||'').trim();
    let d=row[idx('Submission Date')];
    if(d instanceof Date)d=ymd(d);else if(typeof d==='number'){const p=XLSX.SSF.parse_date_code(d);d=`${p.y}-${String(p.m).padStart(2,'0')}-${String(p.d).padStart(2,'0')}`}else d=String(d||'').slice(0,10)||null;
-   imported.push({sr:Number(row[idx('SR')])||imported.length+1,lot:String(row[idx('LOT')]??''),kpm:String(kpm).trim(),submission:d,
+   const obj={sr:Number(row[idx('SR')])||imported.length+1,lot:String(row[idx('LOT')]??''),kpm:String(kpm).trim(),submission:d,
     batching:st('Batching Team Status'),construction:st('Construction Team Status'),accounting:st('Accounting Team Status'),security:st('Security Team Status'),
-    responsible:String(row[idx('Responsible of T2')]||'').trim(),note});
+    responsible:String(row[idx('Responsible of T2')]||'').trim(),note};
+   if(isIgnored(obj))continue;
+   imported.push(obj);
   }
   if(!imported.length)throw Error('No M29 records found.');
   const seen=new Set(),dup=[];imported.forEach(r=>{seen.has(r.kpm)?dup.push(r.kpm):seen.add(r.kpm)});
   if(dup.length)throw Error('Duplicate KPM No. in the file: '+[...new Set(dup)].join(', '));
-  const have=new Set(records.map(r=>r.kpm));
+  const have=new Set(allRecords.map(r=>r.kpm));
   const added=imported.filter(r=>!have.has(r.kpm)).length,updated=imported.length-added;
-  const toRemove=records.filter(r=>!seen.has(r.kpm));
+  const toRemove=allRecords.filter(r=>!seen.has(r.kpm));
   if(!confirm(`Import from "Pending M29":\n• ${added} new\n• ${updated} updated\n• ${toRemove.length} removed (not in the file)\n\nContinue?`))return;
   const {error}=await sb.from(T).upsert(imported,{onConflict:'kpm'});if(error)throw error;
   if(toRemove.length){const {error:e2}=await sb.from(T).delete().in('id',toRemove.map(r=>r.id));if(e2)throw e2}
